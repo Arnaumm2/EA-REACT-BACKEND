@@ -44,5 +44,23 @@ export const Schemas = {
             email: Joi.string().email().required(),
             password: Joi.string().min(6).required()
         })
-    }
+    },
+    activity: {
+    create: Joi.object({
+        type: Joi.string().valid('CREATE', 'UPDATE', 'DELETE').required(),
+        entity: Joi.string().valid('USER', 'ORGANIZATION').required(),
+        entityId: Joi.string()
+            .regex(/^[0-9a-fA-F]{24}$/)
+            .required(),
+        description: Joi.string().required()
+    }),
+    update: Joi.object({
+        type: Joi.string().valid('CREATE', 'UPDATE', 'DELETE').required(),
+        entity: Joi.string().valid('USER', 'ORGANIZATION').required(),
+        entityId: Joi.string()
+            .regex(/^[0-9a-fA-F]{24}$/)
+            .required(),
+        description: Joi.string().required()
+    })
+}
 };

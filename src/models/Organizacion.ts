@@ -11,7 +11,7 @@ export interface IOrganizacionModel extends IOrganizacion, Document {}
 const OrganizacionSchema: Schema = new Schema(
     {
         name: { type: String, required: true },
-        usuarios: [{ type: Schema.Types.ObjectId, ref: 'Usuario' }]
+        usuarios: [{ type: Schema.Types.ObjectId, ref: 'c' }]
     },
     {
         versionKey: false

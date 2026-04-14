@@ -23,7 +23,7 @@ const createUsuario = async (data: Partial<IUsuario>): Promise<IUsuarioModel> =>
 };
 
 const getUsuario = async (usuarioId: string): Promise<IUsuarioModel | null> => {
-    return await Usuario.findById(usuarioId).populate('organizacion');
+    return await Usuario.findById(usuarioId).populate('Organizacion');
 };
 
 const getAllUsuarios = async (): Promise<IUsuarioModel[]> => {
